@@ -6,7 +6,7 @@ jobs:
   osber2:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: sudo apt-get update && sudo apt-get install -y musl-tools
       - run: |
           src=$(find . -name 'osber2.c' | head -n 1)

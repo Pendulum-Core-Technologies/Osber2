@@ -8,7 +8,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y musl-tools
-      - run: musl-gcc -static -Os -s -Wall -o osber2 osber2.c
+      - run: |
+          src=$(find . -name 'osber2.c' | head -n 1)
+          test -n "$src" || { echo "osber2.c is not in the repo"; exit 1; }
+          musl-gcc -static -Os -s -Wall -o osber2 "$src"
       - uses: actions/upload-artifact@v4
         with:
           name: osber2
